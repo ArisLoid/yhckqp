@@ -15,167 +15,195 @@
             font-family: 'Microsoft YaHei', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 15px;
         }
 
         .container {
-            max-width: 1500px;
+            max-width: 1600px;
             margin: 0 auto;
         }
 
         h1 {
             text-align: center;
             color: #fff;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 28px;
         }
 
         .game-container {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             flex-wrap: wrap;
             justify-content: center;
         }
 
         .board-container {
             flex: 1;
-            min-width: 750px;
-            max-width: 900px;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-        }
-
-        .controls-container {
-            width: 350px;
+            min-width: 850px;
+            max-width: 1100px;
             background: rgba(255, 255, 255, 0.95);
             border-radius: 20px;
             padding: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
         }
 
+        .controls-container {
+            width: 340px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
         .board {
             position: relative;
-            width: 800px;
-            height: 530px;
+            width: 1050px;
+            height: 680px;
             margin: 0 auto;
             background: linear-gradient(135deg, #e8f4f8 0%, #d4e6f1 100%);
             border-radius: 15px;
-            padding: 10px;
+            overflow: hidden;
+        }
+
+        .board-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 900px;
+            height: 550px;
+            border: 4px dashed rgba(102, 126, 234, 0.3);
+            border-radius: 275px;
         }
 
         .cell {
             position: absolute;
-            width: 75px;
-            height: 75px;
-            border: 3px solid #333;
-            border-radius: 12px;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #333;
+            border-radius: 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             font-weight: bold;
-            font-size: 11px;
+            font-size: 9px;
             transition: all 0.3s ease;
             cursor: pointer;
             z-index: 1;
         }
 
         .cell:hover {
-            transform: scale(1.15);
+            transform: scale(1.2);
             z-index: 100;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
         }
 
         .cell.current {
-            box-shadow: 0 0 25px 8px #ff6b6b;
+            box-shadow: 0 0 20px 6px #ff6b6b;
             border-color: #ff6b6b;
             z-index: 50;
+            animation: pulse-current 1.5s infinite;
+        }
+
+        @keyframes pulse-current {
+            0%, 100% { box-shadow: 0 0 20px 6px #ff6b6b; }
+            50% { box-shadow: 0 0 30px 10px #ff6b6b; }
         }
 
         .cell.golden {
             background: linear-gradient(145deg, #ffd700, #ffb700);
             color: #333;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
         }
 
         .cell.purple {
             background: linear-gradient(145deg, #9b59b6, #8e44ad);
             color: #fff;
-            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
         }
 
         .cell .cell-number {
-            font-size: 14px;
+            font-size: 11px;
             font-weight: bold;
             position: absolute;
-            top: 3px;
-            left: 6px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            top: 2px;
+            left: 4px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.2);
         }
 
         .cell .treasure-icon {
-            font-size: 28px;
-            margin-top: 5px;
+            font-size: 22px;
+            margin-top: 4px;
         }
 
         .cell .cell-label {
-            font-size: 10px;
-            margin-top: 2px;
+            font-size: 8px;
+            margin-top: 1px;
             opacity: 0.9;
         }
 
         .player-marker {
             position: absolute;
-            width: 35px;
-            height: 35px;
+            width: 30px;
+            height: 30px;
             background: radial-gradient(circle, #ff6b6b, #ee5a5a);
             border-radius: 50%;
-            border: 4px solid #fff;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border: 3px solid #fff;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.4);
             z-index: 200;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             color: #fff;
             transition: all 0.5s ease;
             pointer-events: none;
         }
 
-        .path-indicator {
+        .direction-arrow {
             position: absolute;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            color: #666;
+            font-size: 18px;
+            color: #667eea;
+            opacity: 0.5;
             z-index: 0;
-            opacity: 0.6;
+            font-weight: bold;
         }
 
-        .start-marker {
+        .start-indicator {
             position: absolute;
-            width: 40px;
-            height: 40px;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
             background: linear-gradient(145deg, #2ecc71, #27ae60);
-            border-radius: 50%;
-            border: 3px solid #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
             color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
             font-weight: bold;
-            z-index: 10;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .path-info {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            padding: 8px 20px;
+            border-radius: 15px;
+            font-size: 13px;
+            color: #333;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .path-info strong {
+            color: #667eea;
         }
 
         .control-section {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .control-section h3 {
@@ -183,38 +211,40 @@
             margin-bottom: 10px;
             padding-bottom: 5px;
             border-bottom: 2px solid #667eea;
+            font-size: 16px;
         }
 
         .dice-control {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .dice-control label {
             font-weight: bold;
             color: #333;
+            font-size: 14px;
         }
 
         .dice-control input {
-            width: 60px;
-            padding: 8px;
+            width: 55px;
+            padding: 7px;
             border: 2px solid #667eea;
             border-radius: 5px;
-            font-size: 16px;
+            font-size: 15px;
             text-align: center;
         }
 
         .btn {
-            padding: 12px 24px;
+            padding: 10px 20px;
             border: none;
             border-radius: 8px;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
-            margin: 5px;
+            margin: 4px;
         }
 
         .btn-primary {
@@ -250,23 +280,23 @@
         .dice-display {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-            margin: 15px 0;
+            gap: 8px;
+            margin: 12px 0;
         }
 
         .dice {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             background: linear-gradient(145deg, #fff, #f0f0f0);
             border: 3px solid #333;
-            border-radius: 10px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: bold;
             animation: roll 0.5s ease;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
         @keyframes roll {
@@ -278,19 +308,20 @@
         .result-display {
             background: #f8f9fa;
             border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
-            max-height: 200px;
+            padding: 12px;
+            margin-top: 12px;
+            max-height: 180px;
             overflow-y: auto;
         }
 
         .result-item {
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 8px;
+            padding: 8px;
+            margin: 6px 0;
+            border-radius: 6px;
             background: #fff;
             border-left: 4px solid #667eea;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            font-size: 13px;
         }
 
         .result-item.legendary {
@@ -298,12 +329,12 @@
             border-left-color: #ffd700;
             font-weight: bold;
             color: #d35400;
-            animation: pulse 1s infinite;
+            animation: pulse-legendary 1s infinite;
         }
 
-        @keyframes pulse {
+        @keyframes pulse-legendary {
             0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }
-            50% { box-shadow: 0 0 0 10px rgba(255, 215, 0, 0); }
+            50% { box-shadow: 0 0 0 8px rgba(255, 215, 0, 0); }
         }
 
         .result-item.golden-box {
@@ -317,13 +348,14 @@
         .info-panel {
             background: #e8f4f8;
             border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
+            padding: 12px;
+            margin-top: 12px;
         }
 
         .info-panel p {
-            margin: 8px 0;
+            margin: 6px 0;
             color: #333;
+            font-size: 13px;
         }
 
         .info-panel strong {
@@ -332,8 +364,8 @@
 
         .legend {
             display: flex;
-            gap: 20px;
-            margin-top: 15px;
+            gap: 15px;
+            margin-top: 12px;
             flex-wrap: wrap;
             justify-content: center;
         }
@@ -341,16 +373,17 @@
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 8px;
-            padding: 5px 10px;
+            gap: 6px;
+            padding: 4px 10px;
             background: rgba(255,255,255,0.8);
             border-radius: 5px;
+            font-size: 12px;
         }
 
         .legend-color {
-            width: 25px;
-            height: 25px;
-            border-radius: 5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
             border: 2px solid #333;
         }
 
@@ -370,8 +403,8 @@
         .calculate-result {
             background: linear-gradient(145deg, #ffeaa7, #fdcb6e);
             border-radius: 10px;
-            padding: 15px;
-            margin-top: 15px;
+            padding: 12px;
+            margin-top: 12px;
             display: none;
         }
 
@@ -386,22 +419,22 @@
         }
 
         .path-display {
-            margin-top: 10px;
-            padding: 10px;
+            margin-top: 8px;
+            padding: 8px;
             background: rgba(255,255,255,0.9);
             border-radius: 5px;
-            font-size: 13px;
+            font-size: 12px;
             line-height: 1.6;
         }
 
         .path-display .step {
             display: inline-block;
-            padding: 4px 10px;
-            margin: 3px;
+            padding: 3px 8px;
+            margin: 2px;
             background: #667eea;
             color: #fff;
-            border-radius: 4px;
-            font-size: 12px;
+            border-radius: 3px;
+            font-size: 11px;
         }
 
         .path-display .step.golden {
@@ -414,11 +447,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 18px;
+            padding: 10px 15px;
             background: linear-gradient(145deg, #2c3e50, #34495e);
             border-radius: 10px;
             color: #fff;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .status-item {
@@ -426,12 +459,12 @@
         }
 
         .status-item .label {
-            font-size: 12px;
+            font-size: 11px;
             opacity: 0.8;
         }
 
         .status-item .value {
-            font-size: 20px;
+            font-size: 18px;
             font-weight: bold;
         }
 
@@ -454,7 +487,7 @@
 
         .modal-content {
             background: linear-gradient(145deg, #ffd700, #ffb700);
-            padding: 40px;
+            padding: 35px;
             border-radius: 20px;
             text-align: center;
             animation: popIn 0.5s ease;
@@ -469,39 +502,62 @@
 
         .modal-content h2 {
             color: #333;
-            font-size: 36px;
-            margin-bottom: 20px;
+            font-size: 32px;
+            margin-bottom: 18px;
         }
 
         .modal-content p {
             color: #555;
-            font-size: 18px;
-            margin-bottom: 20px;
+            font-size: 16px;
+            margin-bottom: 18px;
         }
 
         .modal-content .btn {
-            font-size: 18px;
-            padding: 15px 30px;
+            font-size: 16px;
+            padding: 12px 25px;
         }
 
         .board-title {
             text-align: center;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: bold;
             color: #333;
-            margin-bottom: 15px;
-            padding: 10px;
+            margin-bottom: 12px;
+            padding: 8px;
             background: linear-gradient(145deg, #667eea, #764ba2);
             color: #fff;
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
-        .direction-arrow {
+        .corner-label {
             position: absolute;
-            font-size: 20px;
+            font-size: 11px;
+            font-weight: bold;
             color: #667eea;
-            opacity: 0.5;
-            z-index: 0;
+            background: rgba(255,255,255,0.9);
+            padding: 3px 8px;
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        .corner-label.top-left {
+            top: 10px;
+            left: 10px;
+        }
+
+        .corner-label.top-right {
+            top: 10px;
+            right: 10px;
+        }
+
+        .corner-label.bottom-left {
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .corner-label.bottom-right {
+            bottom: 10px;
+            right: 10px;
         }
     </style>
 </head>
@@ -512,9 +568,13 @@
         <div class="game-container">
             <div class="board-container">
                 <div class="board-title">
-                    🗺️ 54格蛇形棋盘 - 按顺序: 0→1→2→...→53→0 (首尾相连)
+                    🗺️ 54格环形跑道棋盘 - 首尾相连: 0→1→2→...→53→0
                 </div>
                 <div class="board" id="board">
+                    <div class="corner-label top-left">起点/终点: 0 ↔ 53</div>
+                    <div class="corner-label top-right">顶部直线: 0-12 →</div>
+                    <div class="corner-label bottom-left">左侧半圆: 40-53 ↑</div>
+                    <div class="corner-label bottom-right">底部直线: 27-39 ←</div>
                 </div>
                 
                 <div class="legend">
@@ -565,13 +625,13 @@
 
                 <div class="control-section">
                     <h3>🧮 最少骰子计算</h3>
-                    <p style="font-size: 14px; color: #666; margin-bottom: 10px;">
+                    <p style="font-size: 13px; color: #666; margin-bottom: 8px;">
                         计算从当前位置出发，最少需要几个骰子才能获得金色传说
                     </p>
                     <button class="btn btn-calculate" onclick="calculateMinDice()">计算最少骰子</button>
                     
                     <div class="calculate-result" id="calculateResult">
-                        <h4 style="color: #d35400; margin-bottom: 10px;">📊 计算结果</h4>
+                        <h4 style="color: #d35400; margin-bottom: 8px; font-size: 15px;">📊 计算结果</h4>
                         <p id="calculateText"></p>
                         <div class="path-display" id="pathDisplay"></div>
                     </div>
@@ -580,18 +640,18 @@
                 <div class="control-section">
                     <h3>📜 游戏结果</h3>
                     <div class="result-display" id="resultDisplay">
-                        <p style="color: #888; text-align: center;">开始游戏后，结果将显示在这里</p>
+                        <p style="color: #888; text-align: center; font-size: 13px;">开始游戏后，结果将显示在这里</p>
                     </div>
                 </div>
 
                 <div class="info-panel">
-                    <h4 style="color: #667eea; margin-bottom: 10px;">📖 游戏说明</h4>
-                    <p><strong>棋盘:</strong> 54个首尾相连的格子（蛇形排列）</p>
+                    <h4 style="color: #667eea; margin-bottom: 8px; font-size: 14px;">📖 游戏说明</h4>
+                    <p><strong>棋盘:</strong> 54个首尾相连的格子（跑道形环形）</p>
+                    <p><strong>路径:</strong> 顶部直线 → 右侧半圆 → 底部直线 → 左侧半圆</p>
                     <p><strong>宝箱:</strong> 8个金色宝箱 + 46个紫色宝箱</p>
                     <p><strong>金色宝箱:</strong> 3% 概率获得金色传说</p>
                     <p><strong>紫色宝箱:</strong> 0.3% 概率获得金色传说</p>
-                    <p><strong>骰子:</strong> 每颗骰子点数为 1-6</p>
-                    <p style="margin-top: 10px; color: #7f8c8d; font-size: 12px;">
+                    <p style="margin-top: 8px; color: #7f8c8d; font-size: 11px;">
                         💡 提示：金色宝箱获得金色传说的概率是紫色宝箱的10倍！
                     </p>
                 </div>
@@ -616,11 +676,18 @@
         const DICE_MIN = 1;
         const DICE_MAX = 6;
 
-        const ROWS = 6;
-        const COLS = 9;
-        const CELL_SIZE = 75;
-        const CELL_GAP = 15;
-        const BOARD_PADDING = 20;
+        const CELL_SIZE = 60;
+        const BOARD_WIDTH = 1050;
+        const BOARD_HEIGHT = 680;
+
+        const TOP_STRAIGHT_START = 0;
+        const TOP_STRAIGHT_END = 12;
+        const RIGHT_CURVE_START = 13;
+        const RIGHT_CURVE_END = 26;
+        const BOTTOM_STRAIGHT_START = 27;
+        const BOTTOM_STRAIGHT_END = 39;
+        const LEFT_CURVE_START = 40;
+        const LEFT_CURVE_END = 53;
 
         let gameState = {
             currentPosition: 0,
@@ -631,19 +698,50 @@
         };
 
         function getCellPosition(cellIndex) {
-            const row = Math.floor(cellIndex / COLS);
-            let col;
+            const margin = 80;
+            const innerWidth = BOARD_WIDTH - 2 * margin;
+            const innerHeight = BOARD_HEIGHT - 2 * margin;
             
-            if (row % 2 === 0) {
-                col = cellIndex % COLS;
-            } else {
-                col = COLS - 1 - (cellIndex % COLS);
+            const topY = margin;
+            const bottomY = BOARD_HEIGHT - margin - CELL_SIZE;
+            const leftX = margin;
+            const rightX = BOARD_WIDTH - margin - CELL_SIZE;
+            
+            const straightCells = 13;
+            const curveCells = 14;
+            
+            const straightSpacing = (innerWidth - CELL_SIZE) / (straightCells - 1);
+            const curveRadius = innerHeight / 2;
+            const curveCenterX = margin + innerWidth;
+            const curveCenterY = margin + innerHeight / 2;
+            
+            let x, y;
+            
+            if (cellIndex <= TOP_STRAIGHT_END) {
+                const offset = cellIndex - TOP_STRAIGHT_START;
+                x = leftX + offset * straightSpacing;
+                y = topY;
+            }
+            else if (cellIndex <= RIGHT_CURVE_END) {
+                const offset = cellIndex - RIGHT_CURVE_START;
+                const angle = -Math.PI / 2 + (Math.PI / (curveCells - 1)) * offset;
+                x = curveCenterX - CELL_SIZE / 2 + (curveRadius - CELL_SIZE / 2) * Math.cos(angle);
+                y = curveCenterY - CELL_SIZE / 2 + (curveRadius - CELL_SIZE / 2) * Math.sin(angle);
+            }
+            else if (cellIndex <= BOTTOM_STRAIGHT_END) {
+                const offset = cellIndex - BOTTOM_STRAIGHT_START;
+                x = rightX - offset * straightSpacing;
+                y = bottomY;
+            }
+            else {
+                const offset = cellIndex - LEFT_CURVE_START;
+                const angle = Math.PI / 2 + (Math.PI / (curveCells - 1)) * offset;
+                const leftCurveCenterX = margin;
+                x = leftCurveCenterX - CELL_SIZE / 2 + (curveRadius - CELL_SIZE / 2) * Math.cos(angle);
+                y = curveCenterY - CELL_SIZE / 2 + (curveRadius - CELL_SIZE / 2) * Math.sin(angle);
             }
             
-            const x = BOARD_PADDING + col * (CELL_SIZE + CELL_GAP);
-            const y = BOARD_PADDING + row * (CELL_SIZE + CELL_GAP);
-            
-            return { x, y, row, col };
+            return { x, y };
         }
 
         function initGame() {
@@ -664,13 +762,15 @@
 
             renderBoard();
             updateStatus();
-            document.getElementById('resultDisplay').innerHTML = '<p style="color: #888; text-align: center;">开始游戏后，结果将显示在这里</p>';
+            document.getElementById('resultDisplay').innerHTML = '<p style="color: #888; text-align: center; font-size: 13px;">开始游戏后，结果将显示在这里</p>';
             document.getElementById('calculateResult').classList.remove('show');
         }
 
         function renderBoard() {
             const board = document.getElementById('board');
-            board.innerHTML = '';
+            
+            const existingCells = board.querySelectorAll('.cell, .player-marker, .direction-arrow');
+            existingCells.forEach(cell => cell.remove());
 
             for (let i = 0; i < TOTAL_CELLS; i++) {
                 const pos = getCellPosition(i);
@@ -687,7 +787,7 @@
                 cell.innerHTML = `
                     <span class="cell-number">${i}</span>
                     <span class="treasure-icon">${isGolden ? '👑' : '💎'}</span>
-                    <span class="cell-label">${isGolden ? '金色' : '紫色'}</span>
+                    <span class="cell-label">${isGolden ? '金' : '紫'}</span>
                 `;
                 cell.title = `位置 ${i} - ${isGolden ? '金色' : '紫色'}宝箱`;
                 board.appendChild(cell);
@@ -697,8 +797,8 @@
             const player = document.createElement('div');
             player.className = 'player-marker';
             player.id = 'playerMarker';
-            player.style.left = `${playerPos.x + CELL_SIZE / 2 - 17}px`;
-            player.style.top = `${playerPos.y + CELL_SIZE / 2 - 17}px`;
+            player.style.left = `${playerPos.x + CELL_SIZE / 2 - 15}px`;
+            player.style.top = `${playerPos.y + CELL_SIZE / 2 - 15}px`;
             player.innerHTML = '🧍';
             board.appendChild(player);
 
@@ -706,48 +806,21 @@
         }
 
         function addDirectionArrows(board) {
-            for (let row = 0; row < ROWS; row++) {
-                for (let col = 0; col < COLS - 1; col++) {
-                    let startIdx, endIdx;
-                    
-                    if (row % 2 === 0) {
-                        startIdx = row * COLS + col;
-                        endIdx = row * COLS + col + 1;
-                    } else {
-                        startIdx = row * COLS + (COLS - 1 - col);
-                        endIdx = row * COLS + (COLS - 2 - col);
-                    }
-                    
-                    const startPos = getCellPosition(startIdx);
-                    const endPos = getCellPosition(endIdx);
-                    
-                    const arrow = document.createElement('div');
-                    arrow.className = 'direction-arrow';
-                    arrow.style.left = `${(startPos.x + endPos.x + CELL_SIZE) / 2 - 10}px`;
-                    arrow.style.top = `${startPos.y + CELL_SIZE / 2 - 10}px`;
-                    arrow.innerHTML = row % 2 === 0 ? '→' : '←';
-                    board.appendChild(arrow);
-                }
-            }
+            const arrows = [
+                { x: 520, y: 115, text: '→ 向右 (0-12)' },
+                { x: 970, y: 340, text: '↓ 向下 (13-26)' },
+                { x: 520, y: 545, text: '← 向左 (27-39)' },
+                { x: 45, y: 340, text: '↑ 向上 (40-53)' },
+            ];
 
-            for (let row = 0; row < ROWS - 1; row++) {
-                let idx;
-                if (row % 2 === 0) {
-                    idx = (row + 1) * COLS - 1;
-                } else {
-                    idx = (row + 1) * COLS;
-                }
-                
-                const pos = getCellPosition(idx);
-                const nextRowPos = getCellPosition(idx + COLS);
-                
-                const arrow = document.createElement('div');
-                arrow.className = 'direction-arrow';
-                arrow.style.left = `${pos.x + CELL_SIZE / 2 - 10}px`;
-                arrow.style.top = `${(pos.y + nextRowPos.y) / 2}px`;
-                arrow.innerHTML = '↓';
-                board.appendChild(arrow);
-            }
+            arrows.forEach(arrow => {
+                const arrowEl = document.createElement('div');
+                arrowEl.className = 'direction-arrow';
+                arrowEl.style.left = `${arrow.x}px`;
+                arrowEl.style.top = `${arrow.y}px`;
+                arrowEl.textContent = arrow.text;
+                board.appendChild(arrowEl);
+            });
         }
 
         function updateStatus() {
@@ -769,8 +842,8 @@
 
             const playerPos = getCellPosition(gameState.currentPosition);
             const player = document.getElementById('playerMarker');
-            player.style.left = `${playerPos.x + CELL_SIZE / 2 - 17}px`;
-            player.style.top = `${playerPos.y + CELL_SIZE / 2 - 17}px`;
+            player.style.left = `${playerPos.x + CELL_SIZE / 2 - 15}px`;
+            player.style.top = `${playerPos.y + CELL_SIZE / 2 - 15}px`;
 
             updateStatus();
         }
